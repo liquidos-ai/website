@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/Layout.astro";
+import founderImg from "../assets/proile.jpg";
+---
+
+<Layout
+    title="LiquidOS | About"
+    description="LiquidOS is building a local-first agentic operating system for embedded systems, robotics, and local agent execution."
+>
+    <div class="space-y-10">
+        <div class="space-y-3">
+            <p class="pill">About</p>
+            <h1 class="text-4xl font-semibold text-heading">About LiquidOS</h1>
+            <p class="max-w-3xl text-muted">
+                LiquidOS is building next-generation infrastructure for agentic
+                systems — combining rigorous research with production-grade
+                engineering. Our goal is simple: make agents <strong
+                    >safe to deploy</strong
+                >, <strong>easy to operate</strong>, and <strong
+                    >measurable by default</strong
+                >, whether they run on embedded devices, local servers, or
+                robots.
+            </p>
+        </div>
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <p class="section-label">Leadership</p>
+                <h2 class="serif-head text-2xl text-heading sm:text-3xl">
+                    Creator
+                </h2>
+            </div>
+
+            <div class="grid gap-4 max-w-xl">
+                <div
+                    class="glass-card flex flex-col gap-6 rounded-2xl p-6 sm:flex-row sm:items-center"
+                >
+                    <img
+                        src={founderImg.src}
+                        alt="Sai Vishwak Korimerla"
+                        class="h-24 w-24 rounded-full object-cover"
+                    />
+                    <div class="space-y-2">
+                        <p
+                            class="text-sm uppercase tracking-[0.2rem] text-muted"
+                        >
+                            Creator
+                        </p>
+                        <h3 class="text-2xl font-semibold text-heading">
+                            Sai Vishwak Korimerla
+                        </h3>
+                        <p class="text-sm text-muted">
+                            Creator and lead maintainer of AutoAgents.
+                            Background in systems engineering, AI research, and
+                            large-scale automation platforms — focused on
+                            reliable agent runtimes, evaluation systems, and
+                            developer-first infrastructure for autonomous
+                            systems.
+                        </p>
+                        <a
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-heading hover:text-muted"
+                            href="https://www.linkedin.com/in/sai-vishwak-korimerla/"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            LinkedIn <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="paper rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-heading">Mission</h2>
+                <p class="mt-2 text-muted">
+                    To enable teams to build, deploy, monitor, and refine
+                    agentic systems that are reliable, secure, and portable —
+                    from embedded devices and edge servers to robots in the real
+                    world.
+                </p>
+            </div>
+        </section>
+
+        <section class="rounded-2xl border border-subtle bg-card-surface p-8">
+            <h3 class="text-2xl font-semibold text-heading">Our Values</h3>
+            <ul class="mt-4 space-y-2 text-muted">
+                <li>
+                    • <strong>Local-First</strong> — Data locality and low latency
+                    are defaults, not options
+                </li>
+                <li>
+                    • <strong>Security by Design</strong> — Safety, auditability,
+                    and control from device to fleet
+                </li>
+                <li>
+                    • <strong>Research-Driven</strong> — Measurement, evaluation,
+                    and reproducibility matter
+                </li>
+                <li>
+                    • <strong>Developer-First</strong> — Simple APIs, fast onboarding,
+                    minimal friction
+                </li>
+                <li>
+                    • <strong>Open Foundations</strong> — Core infrastructure should
+                    be open and extensible
+                </li>
+            </ul>
+        </section>
+    </div>
+</Layout>

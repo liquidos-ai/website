@@ -1,0 +1,326 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import ObjParticles from "../components/ObjParticles.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+
+const base = Astro.base ?? "/";
+const basePath = base === "/" ? "" : base;
+const withBase = (href) => (href.startsWith("/") ? `${basePath}${href}` : href);
+
+const featuredPosts = (await getCollection("blog"))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, 2);
+---
+
+<Layout
+    title="LiquidOS | Open-Source Agent SDK in Rust"
+    description="AutoAgents — open-source Rust SDK for building reliable, high-performance multi-agent systems. WASM sandboxing, structured outputs, and provider-agnostic design for production deployments."
+>
+    <div class="space-y-20">
+        <!-- Hero -->
+        <section class="relative py-8 sm:py-14">
+            <div
+                class="relative flex flex-col gap-10 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+            >
+                <div class="space-y-3 lg:pr-6">
+                    <p class="section-label">LiquidOS</p>
+                    <h1
+                        class="text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl"
+                    >
+                        Build Reliable Agents in Rust.
+                    </h1>
+                </div>
+
+                <div
+                    class="relative lg:col-start-2 lg:row-span-2 lg:row-start-1"
+                >
+                    <div class="mx-auto w-full max-w-[520px] lg:max-w-[680px]">
+                        <ObjParticles />
+                    </div>
+                </div>
+
+                <div class="space-y-7 lg:pr-6 lg:row-start-2">
+                    <p class="text-xl font-semibold text-heading tracking-tight">
+                        Open-source Rust SDK for production-grade multi-agent systems.
+                    </p>
+                    <p class="max-w-2xl text-lg text-muted">
+                        AutoAgents gives you the performance, safety, and
+                        portability of Rust for building agentic systems —
+                        with WASM sandboxing, structured outputs, and
+                        provider-agnostic design out of the box.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="pill">Rust-Native</span>
+                        <span class="pill">Multi-Agent</span>
+                        <span class="pill">WASM Sandboxing</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a
+                            class="btn-primary"
+                            href="https://github.com/liquidos-ai/AutoAgents"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            Explore AutoAgents
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a
+                            class="btn-ghost"
+                            href="https://liquidos-ai.github.io/AutoAgents/"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            Read the Docs
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-semibold text-heading">
+                                AutoAgents SDK
+                            </p>
+                            <p class="mt-1 text-sm text-muted">
+                                Open-source Rust SDK for building reliable multi-agent systems.
+                            </p>
+                        </div>
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-semibold text-heading">
+                                WASM Sandboxing
+                            </p>
+                            <p class="mt-1 text-sm text-muted">
+                                Hard-isolated tool execution via WebAssembly.
+                            </p>
+                        </div>
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-semibold text-heading">
+                                Provider-Agnostic
+                            </p>
+                            <p class="mt-1 text-sm text-muted">
+                                Plug in any LLM — local or cloud — with a unified interface.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Proposition -->
+        <section class="space-y-7">
+            <SectionHeader
+                label="Why it matters"
+                title="Why Build Agents in Rust?"
+            />
+
+            <div class="grid gap-6 md:grid-cols-3">
+                <div class="soft-card rounded-2xl p-6">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-subtle bg-card-surface text-heading mb-4">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2.8 20 6.3v6.1c0 5-3.4 9.4-8 10.8-4.6-1.4-8-5.8-8-10.8V6.3L12 2.8Z" stroke="currentColor" stroke-width="1.8"></path>
+                            <path d="m9 12.5 2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <p class="mono-accent text-xs uppercase tracking-[0.2rem] text-muted">Security</p>
+                    <h3 class="mt-2 text-xl font-semibold text-heading">
+                        From Prototype to Production
+                    </h3>
+                    <p class="mt-2 text-sm text-muted">
+                        Memory-safe Rust core eliminates entire classes of
+                        runtime crashes in production. No garbage collector,
+                        no undefined behavior, no surprises.
+                    </p>
+                </div>
+                <div class="soft-card rounded-2xl p-6">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-subtle bg-card-surface text-heading mb-4">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 8.5 12 4l8 4.5V16L12 20.5 4 16V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                            <path d="M12 9v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <p class="mono-accent text-xs uppercase tracking-[0.2rem] text-muted">Isolation</p>
+                    <h3 class="mt-2 text-xl font-semibold text-heading">
+                        Multi-Layer Sandboxing
+                    </h3>
+                    <p class="mt-2 text-sm text-muted">
+                        OS-level process isolation for agents and WASM
+                        sandboxing for third-party tools. Prevent data
+                        exfiltration and block unauthorized access to
+                        host secrets.
+                    </p>
+                </div>
+                <div class="soft-card rounded-2xl p-6">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-subtle bg-card-surface text-heading mb-4">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7 3h10v18H7V3Z" stroke="currentColor" stroke-width="1.8"></path>
+                            <path d="M9.5 8h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                            <path d="M9.5 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                            <path d="M9.5 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <p class="mono-accent text-xs uppercase tracking-[0.2rem] text-muted">Portability</p>
+                    <h3 class="mt-2 text-xl font-semibold text-heading">
+                        Run Anywhere
+                    </h3>
+                    <p class="mt-2 text-sm text-muted">
+                        Provider-agnostic design with WASM tool execution.
+                        Deploy on cloud, edge, or air-gapped devices with
+                        the same codebase.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three Pillars -->
+        <section class="space-y-7">
+            <SectionHeader
+                label="Use cases"
+                title="Three Paths to Production AI"
+                subtitle="Whether you're building for yourself or for the physical world."
+            />
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <!-- Developer -->
+                <div class="paper rounded-2xl p-6 flex flex-col">
+                    <p class="mono-accent text-xs uppercase tracking-[0.2rem] text-accent font-semibold">For Developers</p>
+                    <h3 class="mt-3 text-xl font-semibold text-heading">
+                        The Personal AI Station
+                    </h3>
+                    <p class="mt-1 text-sm font-medium text-heading/80">
+                        Privacy-First Intelligence on Your Terms
+                    </p>
+                    <p class="mt-3 text-sm text-muted flex-1">
+                        Build local agents that index your code, emails, and
+                        sensitive files. 100% local execution with
+                        hard-sandboxed tools — your data never leaves your
+                        machine.
+                    </p>
+                    <a
+                        class="btn-ghost mt-5 justify-center"
+                        href="https://github.com/liquidos-ai/AutoAgents"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Explore AutoAgents
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Robotics -->
+                <div class="paper rounded-2xl p-6 flex flex-col">
+                    <p class="mono-accent text-xs uppercase tracking-[0.2rem] text-accent font-semibold">For Robotics</p>
+                    <h3 class="mt-3 text-xl font-semibold text-heading">
+                        The Physical AI Nervous System
+                    </h3>
+                    <p class="mt-1 text-sm font-medium text-heading/80">
+                        Real-Time Safety for Autonomous Machines
+                    </p>
+                    <p class="mt-3 text-sm text-muted flex-1">
+                        Fast, lightweight orchestration for edge devices —
+                        Jetson, Raspberry Pi, ARM. Rust-native safety
+                        prevents rogue instruction errors at the hardware
+                        boundary.
+                    </p>
+                    <a
+                        class="btn-ghost mt-5 justify-center"
+                        href="https://github.com/liquidos-ai/AutoAgents"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        View on GitHub
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Moat Comparison -->
+        <section class="space-y-7">
+            <SectionHeader
+                label="Comparison"
+                title="The Technical Moat"
+                subtitle="Why Rust matters more than the framework."
+            />
+
+            <div class="paper rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-subtle">
+                                <th class="px-6 py-4 text-left font-semibold text-heading">Feature</th>
+                                <th class="px-6 py-4 text-left font-semibold text-muted">Legacy Frameworks (Python, TypeScript)</th>
+                                <th class="px-6 py-4 text-left font-semibold text-heading">
+                                    <span class="gradient-text">AutoAgents (Rust)</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-muted">
+                            <tr class="border-b border-subtle">
+                                <td class="px-6 py-4 font-medium text-heading">Reliability</td>
+                                <td class="px-6 py-4">Dynamic / Brittle</td>
+                                <td class="px-6 py-4 font-medium text-heading">Compiled / Memory-Safe</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-heading">Edge Readiness</td>
+                                <td class="px-6 py-4">Heavy / Tethered</td>
+                                <td class="px-6 py-4 font-medium text-heading">Native / Standalone</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog -->
+        <section class="space-y-6">
+            <SectionHeader
+                label="Updates"
+                title="Latest from the blog"
+                subtitle="Research notes, system design, and production lessons from building agents."
+            />
+            <div class="grid gap-6 md:grid-cols-2">
+                {
+                    featuredPosts.map((post) => (
+                        <article class="paper rounded-2xl p-6">
+                            <div class="flex items-center gap-3 text-xs uppercase tracking-[0.2rem] text-muted">
+                                <span class="rounded-full border border-subtle bg-card-surface px-3 py-1 text-[0.7rem] font-semibold text-heading">
+                                    {post.data.tag}
+                                </span>
+                                <span>
+                                    {post.data.date.toLocaleDateString(
+                                        "en-US",
+                                        {
+                                            month: "short",
+                                            day: "numeric",
+                                            year: "numeric",
+                                        },
+                                    )}
+                                </span>
+                                <span aria-hidden="true">&bull;</span>
+                                <span>{post.data.readTime}</span>
+                            </div>
+                            <h3 class="mt-3 text-2xl font-semibold text-heading">
+                                {post.data.title}
+                            </h3>
+                            <p class="mt-2 text-sm text-muted">
+                                {post.data.description}
+                            </p>
+                            <a
+                                class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-heading hover:text-muted"
+                                href={withBase(`/blog/${post.slug}`)}
+                            >
+                                Read article <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </article>
+                    ))
+                }
+            </div>
+            <div>
+                <a class="btn-ghost" href={withBase("/blog")}>View all posts</a>
+            </div>
+        </section>
+
+    </div>
+</Layout>
